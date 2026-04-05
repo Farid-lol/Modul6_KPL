@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,6 +18,8 @@ namespace Modul6
         public SayaTubeUser(string username)
         {
             this.username = username;
+            Debug.Assert(this.username.Length <= 100, "max panjang title 100 character");
+            Debug.Assert(this.username != null, "title tidak boleh null");
             this.id = new Random().Next(10000, 99999);
         }
 
@@ -32,7 +35,16 @@ namespace Modul6
 
         public void AddVideo(SayaTubeVideo video)
         {
-            uploadedVideos.Add(video);
+            try {
+                uploadedVideos.Add(video);
+                Debug.Assert(video != null, "video tidak boleh null");
+            }
+            catch (OverflowException e)
+            {
+                Console.WriteLine("Error: Input play count melebihi batas maksimal integer!");
+
+            }
+            
         }
 
 
@@ -47,6 +59,10 @@ namespace Modul6
                 Console.Write(i);
                 video.PrintVideoDetails();
                 i++;
+                if (i > 8)
+                {
+                    break;
+                }
             }
         }
 
